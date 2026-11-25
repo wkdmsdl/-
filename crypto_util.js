@@ -53,3 +53,11 @@ function decrypt(data) {
 
 // 다른 파일(예: 회원가입 API 등)에서 이 두 함수를 가져다 쓸 수 있게 내보냅니다.
 module.exports = { encrypt, decrypt };
+
+
+// 사용법
+const saved = encrypt(JSON.stringify(["마늘", "토마토"]));   // DB에 저장할 값
+const list = JSON.parse(decrypt(saved));                    // 꺼내서 쓸 때
+
+// 키 만들기 (터미널에서 한 번만 실행해서 나온 값을 .env에 HEALTH_KEY=...로 저장)
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
